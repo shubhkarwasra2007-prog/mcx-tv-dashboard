@@ -1,222 +1,81 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e18">
 <title>MCX TV Dashboard</title>
 <style>
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:#090e18;
-  color:white;
-  font-family:Arial,sans-serif;
-  padding:35px;
-}
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:35px;
-}
-h1 {font-size:32px;margin:0}
-.status {color:#20d58b;font-size:16px}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.card {
-  background:#151e2e;
-  border:1px solid #28364a;
-  border-radius:16px;
-  padding:25px;
-  min-height:260px;
-}
-h2 {font-size:25px;margin-top:0}
-p {color:#aab8ca;font-size:16px;line-height:1.6}
-a {
-  display:block;
-  background:#1768e5;
-  color:white;
-  padding:15px;
-  border-radius:9px;
-  text-decoration:none;
-  text-align:center;
-  font-weight:bold;
-  margin-top:20px;
-  font-size:17px;
-}
-a.secondary {background:#26364d}
-footer {
-  color:#8291a6;
-  margin-top:35px;
-  font-size:14px;
-}
-@media(max-width:800px) {
-  .grid {grid-template-columns:1fr}
-}
+*{box-sizing:border-box}
+body{margin:0;padding:30px;background:#090e18;color:#f4f7fb;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+h1{font-size:clamp(24px,3vw,38px);margin:0;letter-spacing:.04em}
+.status{color:#20d58b;font-size:14px;white-space:nowrap}
+.intro{color:#aab8ca;margin:0 0 24px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#151e2e;border:1px solid #28364a;border-radius:16px;padding:22px;min-width:0}
+h2{font-size:clamp(20px,2vw,27px);margin:0 0 8px}
+.sub{color:#aab8ca;font-size:14px;margin:0 0 20px}
+label{display:block;color:#d5deeb;font-size:14px;margin:0 0 8px}
+input[type=date]{width:100%;padding:13px;border-radius:9px;border:1px solid #40516b;background:#0c1422;color:#fff;font-size:17px;color-scheme:dark}
+button,.link{display:block;width:100%;border:0;border-radius:9px;padding:14px 12px;background:#1768e5;color:white;text-align:center;text-decoration:none;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+button:focus,input:focus{outline:3px solid #7db4ff;outline-offset:2px}
+.hint{color:#9eacc0;font-size:13px;line-height:1.5;margin:14px 0 0}
+.notice{margin-top:20px;background:#101a2a;border:1px solid #28364a;border-radius:12px;padding:16px;color:#b9c6d8;line-height:1.55;font-size:14px}
+footer{color:#8291a6;margin-top:24px;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body{padding:18px}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-
 <header>
   <h1>MCX MARKET WATCH</h1>
-  <div class="status">● MONEYCONTROL</div>
+  <div class="status">● MONEYCONTROL CONTRACT SELECTOR</div>
 </header>
-
+<p class="intro">Choose the exact futures expiry date for each standard MCX contract.</p>
 <div class="grid">
-
-<div class="card">
-  <h2>CRUDE OIL</h2>
-  <p>MCX Standard Futures</p>
-  <p>Open live prices, available expiries and charts.</p>
-  <a href="https://www.moneycontrol.com/commodity/"
-     target="_blank">OPEN MONEYCONTROL</a>
+  <section class="card">
+    <h2>CRUDE OIL</h2>
+    <p class="sub">MCX Standard Futures</p>
+    <label for="crude-exp">Contract expiry date</label>
+    <input id="crude-exp" type="date" value="2026-12-18">
+    <button onclick="openContract('crude')">OPEN SELECTED CRUDE CONTRACT ↗</button>
+    <p class="hint">Choose an expiry that is listed on Moneycontrol. The selected contract page contains its rate and chart.</p>
+  </section>
+  <section class="card">
+    <h2>SILVER</h2>
+    <p class="sub">MCX Standard Futures</p>
+    <label for="silver-exp">Contract expiry date</label>
+    <input id="silver-exp" type="date">
+    <button onclick="openContract('silver')">OPEN SELECTED SILVER CONTRACT ↗</button>
+    <p class="hint">Choose an expiry that is listed on Moneycontrol. The selected contract page contains its rate and chart.</p>
+  </section>
+  <section class="card">
+    <h2>COPPER</h2>
+    <p class="sub">MCX Standard Futures</p>
+    <label for="copper-exp">Contract expiry date</label>
+    <input id="copper-exp" type="date">
+    <button onclick="openContract('copper')">OPEN SELECTED COPPER CONTRACT ↗</button>
+    <p class="hint">Choose an expiry that is listed on Moneycontrol. The selected contract page contains its rate and chart.</p>
+  </section>
 </div>
-
-<div class="card">
-  <h2>SILVER</h2>
-  <p>MCX Standard Futures</p>
-  <p>View silver market rates and contract charts.</p>
-  <a href="https://www.moneycontrol.com/commodity/"
-     target="_blank">OPEN MONEYCONTROL</a>
-</div>
-
-<div class="card">
-  <h2>COPPER</h2>
-  <p>MCX Standard Futures</p>
-  <p>View copper market rates and contract charts.</p>
-  <a href="https://www.moneycontrol.com/commodity/"
-     target="_blank">OPEN MONEYCONTROL</a>
-</div>
-
-</div>
-
-<div class="card" style="margin-top:25px">
-  <h2>MCX ACTIVE FUTURES</h2>
-  <p>View available MCX futures contracts and expiry dates.</p>
-  <a class="secondary"
-     href="https://www.moneycontrol.com/commodities/mcx/active_value/all_0.html"
-     target="_blank">VIEW MCX CONTRACTS</a>
-</div>
-
-<footer>
-  Data and charts are provided by Moneycontrol.
-  This dashboard does not independently calculate or stream prices.
-</footer>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCX TV Dashboard</title>
-<style>
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:#090e18;
-  color:white;
-  font-family:Arial,sans-serif;
-  padding:35px;
+<div class="notice"><strong>How this version works:</strong> changing a date opens the matching Moneycontrol futures contract page. Moneycontrol's rates are not yet embedded inside this dashboard; that requires a supported data feed or permission to access its data. This page does not invent or simulate prices.</div>
+<footer>For market information only. Verify the selected expiry and prices on Moneycontrol before trading.</footer>
+<script>
+const paths = {
+  crude: 'mcx-crudeoil-price',
+  silver: 'mcx-silver-price',
+  copper: 'mcx-copper-price'
+};
+function openContract(kind){
+  const date = document.getElementById(kind + '-exp').value;
+  if(!date){
+    alert('Please select a contract expiry date first.');
+    return;
+  }
+  const url = 'https://www.moneycontrol.com/commodity/' + paths[kind] + '?type=futures&exp=' + encodeURIComponent(date);
+  window.open(url, '_blank', 'noopener');
 }
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:35px;
-}
-h1 {font-size:32px;margin:0}
-.status {color:#20d58b;font-size:16px}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.card {
-  background:#151e2e;
-  border:1px solid #28364a;
-  border-radius:16px;
-  padding:25px;
-  min-height:260px;
-}
-h2 {font-size:25px;margin-top:0}
-p {color:#aab8ca;font-size:16px;line-height:1.6}
-a {
-  display:block;
-  background:#1768e5;
-  color:white;
-  padding:15px;
-  border-radius:9px;
-  text-decoration:none;
-  text-align:center;
-  font-weight:bold;
-  margin-top:20px;
-  font-size:17px;
-}
-a.secondary {background:#26364d}
-footer {
-  color:#8291a6;
-  margin-top:35px;
-  font-size:14px;
-}
-@media(max-width:800px) {
-  .grid {grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>MCX MARKET WATCH</h1>
-  <div class="status">● MONEYCONTROL</div>
-</header>
-
-<div class="grid">
-
-<div class="card">
-  <h2>CRUDE OIL</h2>
-  <p>MCX Standard Futures</p>
-  <p>Open live prices, available expiries and charts.</p>
-  <a href="https://www.moneycontrol.com/commodity/"
-     target="_blank">OPEN MONEYCONTROL</a>
-</div>
-
-<div class="card">
-  <h2>SILVER</h2>
-  <p>MCX Standard Futures</p>
-  <p>View silver market rates and contract charts.</p>
-  <a href="https://www.moneycontrol.com/commodity/"
-     target="_blank">OPEN MONEYCONTROL</a>
-</div>
-
-<div class="card">
-  <h2>COPPER</h2>
-  <p>MCX Standard Futures</p>
-  <p>View copper market rates and contract charts.</p>
-  <a href="https://www.moneycontrol.com/commodity/"
-     target="_blank">OPEN MONEYCONTROL</a>
-</div>
-
-</div>
-
-<div class="card" style="margin-top:25px">
-  <h2>MCX ACTIVE FUTURES</h2>
-  <p>View available MCX futures contracts and expiry dates.</p>
-  <a class="secondary"
-     href="https://www.moneycontrol.com/commodities/mcx/active_value/all_0.html"
-     target="_blank">VIEW MCX CONTRACTS</a>
-</div>
-
-<footer>
-  Data and charts are provided by Moneycontrol.
-  This dashboard does not independently calculate or stream prices.
-</footer>
-
+</script>
 </body>
 </html>
